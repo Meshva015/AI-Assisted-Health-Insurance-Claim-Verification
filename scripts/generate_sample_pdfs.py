@@ -130,6 +130,7 @@ Total Invoice Amount: $5,200.00
 def main() -> None:
     """Generate all sample PDFs under datasets/."""
     generate_policy_pdf(DATASETS_DIR / "policy" / "health_insurance_policy.pdf")
+    generate_policy_pdf(DATASETS_DIR / "policy" / "policy.pdf")
     generate_valid_claim(DATASETS_DIR / "claim_valid")
     generate_inconsistent_claim(DATASETS_DIR / "claim_inconsistent")
     print(f"Sample PDFs generated successfully under {DATASETS_DIR}")
