@@ -1,0 +1,136 @@
+{
+  "generated_at_utc": "2026-12-14T17:20:31.749167+00:00",
+  "disclaimer": "PRELIMINARY AI-ASSISTED VERIFICATION ONLY: This report is generated to assist human claim reviewers by highlighting extracted data, potential inconsistencies, and relevant policy clauses. It does NOT constitute an automated claim approval or rejection decision.",
+  "claim_and_patient_details": {
+    "patient_name": "Aarav Mehta",
+    "policy_number": "POL-2026-88421",
+    "hospital_name": "Sunrise Multispecialty Hospital",
+    "admission_date": "2026-06-10",
+    "discharge_date": "2026-06-14",
+    "policy_start_date": "2026-01-01",
+    "policy_end_date": "2026-12-31",
+    "diagnosis": "Acute Appendicitis",
+    "treatment_details": "Laparoscopic appendectomy and post-operative inpatient care",
+    "total_invoice_amount": 4250.0,
+    "claim_amount": 4250.0
+  },
+  "extracted_information": [
+    {
+      "file_name": "claim_form.pdf",
+      "file_path": "datasets\\claim_valid\\claim_form.pdf",
+      "document_type": "claim_form",
+      "page_count": 1,
+      "raw_text_length": 507,
+      "patient_name": "Aarav Mehta",
+      "policy_number": "POL-2026-88421",
+      "hospital_name": "Sunrise Multispecialty Hospital",
+      "admission_date": "2026-06-10",
+      "discharge_date": "2026-06-14",
+      "policy_start_date": "2026-01-01",
+      "policy_end_date": "2026-12-31",
+      "diagnosis": "Acute Appendicitis",
+      "treatment_details": "Laparoscopic appendectomy and post-operative inpatient care",
+      "total_invoice_amount": 4250.0,
+      "claim_amount": 4250.0,
+      "extraction_error": null
+    },
+    {
+      "file_name": "discharge_summary.pdf",
+      "file_path": "datasets\\claim_valid\\discharge_summary.pdf",
+      "document_type": "discharge_summary",
+      "page_count": 1,
+      "raw_text_length": 469,
+      "patient_name": "Aarav Mehta",
+      "policy_number": "POL-2026-88421",
+      "hospital_name": "Sunrise Multispecialty Hospital",
+      "admission_date": "2026-06-10",
+      "discharge_date": "2026-06-14",
+      "policy_start_date": null,
+      "policy_end_date": null,
+      "diagnosis": "Acute Appendicitis",
+      "treatment_details": "Emergency laparoscopic appendectomy performed without complications. Patient",
+      "total_invoice_amount": null,
+      "claim_amount": null,
+      "extraction_error": null
+    },
+    {
+      "file_name": "hospital_invoice.pdf",
+      "file_path": "datasets\\claim_valid\\hospital_invoice.pdf",
+      "document_type": "hospital_invoice",
+      "page_count": 1,
+      "raw_text_length": 451,
+      "patient_name": "Aarav Mehta",
+      "policy_number": "POL-2026-88421",
+      "hospital_name": "Sunrise Multispecialty Hospital",
+      "admission_date": "2026-06-10",
+      "discharge_date": "2026-06-14",
+      "policy_start_date": null,
+      "policy_end_date": null,
+      "diagnosis": null,
+      "treatment_details": null,
+      "total_invoice_amount": 4250.0,
+      "claim_amount": null,
+      "extraction_error": null
+    }
+  ],
+  "validation_results": {
+    "is_consistent": true,
+    "total_issues": 0,
+    "all_issues": []
+  },
+  "missing_documents_or_information": {
+    "missing_documents": [],
+    "missing_fields": []
+  },
+  "identified_inconsistencies": [],
+  "relevant_insurance_policy_clauses": [
+    {
+      "clause_id": "CLAUSE-005",
+      "section_title": "Section 4: Mandatory Claim Submission Requirements",
+      "page_number": 2,
+      "similarity_score": 0.3047,
+      "text": "period from the initial policy inception date.\n3.3 Experimental Treatments: Unapproved investigational drugs or experimental therapies not recognized\nby national medical guidelines are excluded.\nSection 4: Mandatory Claim Submission Requirements\n4.1 Required Documents: Every inpatient reimbursement claim must include all three mandatory\ndocuments: (a) a signed Health Insurance Claim Form, (b) an itemized Hospital Invoice showing total\ncharges, an",
+      "source_reference": "health_insurance_policy.pdf | Page 2 | Section 4: Mandatory Claim Submission Requirements",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-002",
+      "section_title": "Section 2: Covered Inpatient Benefits",
+      "page_number": 1,
+      "similarity_score": 0.1533,
+      "text": "laims for dates outside the active policy period are ineligible unless an\napproved extension endorsement is attached.\nSection 2: Covered Inpatient Benefits\n2.1 Acute Appendicitis and Emergency Surgery: Inpatient surgical intervention, including laparoscopic\nappendectomy, anesthesia, operating room charges, and up to 5 days of standard ward hospitalization, is\ncovered up to 100% of reasonable and customary charges after deductible.\n2.2 Diagnostic",
+      "source_reference": "health_insurance_policy.pdf | Page 1 | Section 2: Covered Inpatient Benefits",
+      "query_used": "coverage and exclusions for Acute Appendicitis"
+    },
+    {
+      "clause_id": "CLAUSE-003",
+      "section_title": "Section 2: Covered Inpatient Benefits",
+      "page_number": 1,
+      "similarity_score": 0.1187,
+      "text": "up to 100% of reasonable and customary charges after deductible.\n2.2 Diagnostic Imaging and Laboratory Tests: Pre-operative blood panels, abdominal ultrasound, and CT\nscans ordered during covered inpatient admission are included under inpatient benefits.\n2.3 Cardiac and Respiratory Care: Emergency stabilization and ICU monitoring for acute cardiac events\nare covered up to the annual sum insured, subject to clinical documentation.",
+      "source_reference": "health_insurance_policy.pdf | Page 1 | Section 2: Covered Inpatient Benefits",
+      "query_used": "treatment procedure coverage Laparoscopic appendectomy and post-operative inpatient care"
+    },
+    {
+      "clause_id": "CLAUSE-006",
+      "section_title": "Section 4: Mandatory Claim Submission Requirements",
+      "page_number": 2,
+      "similarity_score": 0.083,
+      "text": "Insurance Claim Form, (b) an itemized Hospital Invoice showing total\ncharges, and (c) a clinical Discharge Summary signed by the attending physician.\n4.2 Consistency and Verification: The Patient Name, Policy Number, and Hospital Name must match\nacross all submitted documents. The submitted Claim Amount must correspond to the Total Invoice\nAmount unless itemized non-payable deductions are explicitly documented.\n4.3 Filing Timeline: Claims must be",
+      "source_reference": "health_insurance_policy.pdf | Page 2 | Section 4: Mandatory Claim Submission Requirements",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    }
+  ],
+  "policy_retrieval_error": null,
+  "preliminary_claim_assessment": {
+    "status": "CONSISTENT_WITH_DOCUMENTS_AND_POLICY",
+    "summary": "The submitted claim appears consistent with the available documents and retrieved policy clauses (4 relevant policy clause(s) matched). No missing mandatory documents, missing required fields, or data inconsistencies were detected. Recommended next step: standard human reviewer sign-off.",
+    "requires_human_review": true,
+    "workflow_trace": [
+      "Node A: process_documents",
+      "Node B: retrieve_policy_clauses",
+      "Node C: validate_claim",
+      "Node D: generate_assessment"
+    ]
+  }
+}

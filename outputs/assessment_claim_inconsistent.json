@@ -1,0 +1,211 @@
+{
+  "generated_at_utc": "2026-12-14T17:20:34.874143+00:00",
+  "disclaimer": "PRELIMINARY AI-ASSISTED VERIFICATION ONLY: This report is generated to assist human claim reviewers by highlighting extracted data, potential inconsistencies, and relevant policy clauses. It does NOT constitute an automated claim approval or rejection decision.",
+  "claim_and_patient_details": {
+    "patient_name": "Rohan Sharma",
+    "policy_number": "POL-2026-55109",
+    "hospital_name": "Metro Care Medical Center",
+    "admission_date": "2026-07-05",
+    "discharge_date": "2026-07-09",
+    "policy_start_date": "2026-01-01",
+    "policy_end_date": "2026-06-30",
+    "diagnosis": "Elective Cosmetic Rhinoplasty",
+    "treatment_details": "Cosmetic nasal reconstruction",
+    "total_invoice_amount": 5200.0,
+    "claim_amount": 6500.0
+  },
+  "extracted_information": [
+    {
+      "file_name": "claim_form.pdf",
+      "file_path": "datasets\\claim_inconsistent\\claim_form.pdf",
+      "document_type": "claim_form",
+      "page_count": 1,
+      "raw_text_length": 377,
+      "patient_name": "Rohan Sharma",
+      "policy_number": "POL-2026-55109",
+      "hospital_name": "Metro Care Medical Center",
+      "admission_date": "2026-07-05",
+      "discharge_date": "2026-07-09",
+      "policy_start_date": "2026-01-01",
+      "policy_end_date": "2026-06-30",
+      "diagnosis": "Elective Cosmetic Rhinoplasty",
+      "treatment_details": "Cosmetic nasal reconstruction",
+      "total_invoice_amount": null,
+      "claim_amount": 6500.0,
+      "extraction_error": null
+    },
+    {
+      "file_name": "hospital_invoice.pdf",
+      "file_path": "datasets\\claim_inconsistent\\hospital_invoice.pdf",
+      "document_type": "hospital_invoice",
+      "page_count": 1,
+      "raw_text_length": 244,
+      "patient_name": "Rohan S. Verma",
+      "policy_number": "POL-2026-55109",
+      "hospital_name": "Metro Care Medical Center",
+      "admission_date": "2026-07-05",
+      "discharge_date": "2026-07-09",
+      "policy_start_date": null,
+      "policy_end_date": null,
+      "diagnosis": null,
+      "treatment_details": null,
+      "total_invoice_amount": 5200.0,
+      "claim_amount": null,
+      "extraction_error": null
+    }
+  ],
+  "validation_results": {
+    "is_consistent": false,
+    "total_issues": 5,
+    "all_issues": [
+      {
+        "rule_id": "VAL-001",
+        "severity": "error",
+        "category": "missing_document",
+        "field_or_document": "discharge_summary",
+        "message": "Mandatory document 'discharge_summary' is missing from the claim submission.",
+        "details": {}
+      },
+      {
+        "rule_id": "VAL-003",
+        "severity": "error",
+        "category": "inconsistency",
+        "field_or_document": "patient_name",
+        "message": "Patient name mismatch across submitted documents",
+        "details": {
+          "values_by_document": [
+            "claim_form.pdf: Rohan Sharma",
+            "hospital_invoice.pdf: Rohan S. Verma"
+          ]
+        }
+      },
+      {
+        "rule_id": "VAL-007",
+        "severity": "error",
+        "category": "date_validation",
+        "field_or_document": "admission_date",
+        "message": "Admission date (2026-07-05) falls outside policy coverage period (2026-01-01 to 2026-06-30).",
+        "details": {}
+      },
+      {
+        "rule_id": "VAL-008",
+        "severity": "error",
+        "category": "date_validation",
+        "field_or_document": "discharge_date",
+        "message": "Discharge date (2026-07-09) falls outside policy coverage period (2026-01-01 to 2026-06-30).",
+        "details": {}
+      },
+      {
+        "rule_id": "VAL-009",
+        "severity": "error",
+        "category": "amount_mismatch",
+        "field_or_document": "total_invoice_amount / claim_amount",
+        "message": "Submitted claim amount (6500.00) does not match total invoice amount (5200.00); difference is 1300.00.",
+        "details": {
+          "total_invoice_amount": 5200.0,
+          "claim_amount": 6500.0,
+          "difference": 1300.0
+        }
+      }
+    ]
+  },
+  "missing_documents_or_information": {
+    "missing_documents": [
+      "discharge_summary"
+    ],
+    "missing_fields": []
+  },
+  "identified_inconsistencies": [
+    {
+      "rule_id": "VAL-003",
+      "severity": "error",
+      "category": "inconsistency",
+      "field_or_document": "patient_name",
+      "message": "Patient name mismatch across submitted documents",
+      "details": {
+        "values_by_document": [
+          "claim_form.pdf: Rohan Sharma",
+          "hospital_invoice.pdf: Rohan S. Verma"
+        ]
+      }
+    },
+    {
+      "rule_id": "VAL-007",
+      "severity": "error",
+      "category": "date_validation",
+      "field_or_document": "admission_date",
+      "message": "Admission date (2026-07-05) falls outside policy coverage period (2026-01-01 to 2026-06-30).",
+      "details": {}
+    },
+    {
+      "rule_id": "VAL-008",
+      "severity": "error",
+      "category": "date_validation",
+      "field_or_document": "discharge_date",
+      "message": "Discharge date (2026-07-09) falls outside policy coverage period (2026-01-01 to 2026-06-30).",
+      "details": {}
+    },
+    {
+      "rule_id": "VAL-009",
+      "severity": "error",
+      "category": "amount_mismatch",
+      "field_or_document": "total_invoice_amount / claim_amount",
+      "message": "Submitted claim amount (6500.00) does not match total invoice amount (5200.00); difference is 1300.00.",
+      "details": {
+        "total_invoice_amount": 5200.0,
+        "claim_amount": 6500.0,
+        "difference": 1300.0
+      }
+    }
+  ],
+  "relevant_insurance_policy_clauses": [
+    {
+      "clause_id": "CLAUSE-005",
+      "section_title": "Section 4: Mandatory Claim Submission Requirements",
+      "page_number": 2,
+      "similarity_score": 0.3047,
+      "text": "period from the initial policy inception date.\n3.3 Experimental Treatments: Unapproved investigational drugs or experimental therapies not recognized\nby national medical guidelines are excluded.\nSection 4: Mandatory Claim Submission Requirements\n4.1 Required Documents: Every inpatient reimbursement claim must include all three mandatory\ndocuments: (a) a signed Health Insurance Claim Form, (b) an itemized Hospital Invoice showing total\ncharges, an",
+      "source_reference": "health_insurance_policy.pdf | Page 2 | Section 4: Mandatory Claim Submission Requirements",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-004",
+      "section_title": "Section 3: Exclusions and Limitations",
+      "page_number": 2,
+      "similarity_score": 0.2502,
+      "text": "Section 3: Exclusions and Limitations\n3.1 Cosmetic and Elective Procedures: Purely cosmetic procedures, weight-loss surgeries without\ndocumented medical necessity, and routine wellness supplements are excluded from coverage.\n3.2 Pre-Existing Conditions Waiting Period: Treatment directly arising from undisclosed pre-existing\nconditions is subject to a 24-month waiting period from the initial policy inception date.\n3.3 Experimental Treatments: Unap",
+      "source_reference": "health_insurance_policy.pdf | Page 2 | Section 3: Exclusions and Limitations",
+      "query_used": "coverage and exclusions for Elective Cosmetic Rhinoplasty"
+    },
+    {
+      "clause_id": "CLAUSE-006",
+      "section_title": "Section 4: Mandatory Claim Submission Requirements",
+      "page_number": 2,
+      "similarity_score": 0.083,
+      "text": "Insurance Claim Form, (b) an itemized Hospital Invoice showing total\ncharges, and (c) a clinical Discharge Summary signed by the attending physician.\n4.2 Consistency and Verification: The Patient Name, Policy Number, and Hospital Name must match\nacross all submitted documents. The submitted Claim Amount must correspond to the Total Invoice\nAmount unless itemized non-payable deductions are explicitly documented.\n4.3 Filing Timeline: Claims must be",
+      "source_reference": "health_insurance_policy.pdf | Page 2 | Section 4: Mandatory Claim Submission Requirements",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-001",
+      "section_title": "Section 1: Policy Coverage Period and Eligibility",
+      "page_number": 1,
+      "similarity_score": 0.0728,
+      "text": "HEALTHCARE SHIELD COMPREHENSIVE INSURANCE POLICY\nPolicy Document ID: POL-DOC-2026-V1\nSection 1: Policy Coverage Period and Eligibility\nCoverage applies only to inpatient hospitalizations and medically necessary procedures whose admission\nand discharge dates fall strictly within the active Policy Start Date and Policy End Date stated on the\ninsured member's schedule. Claims for dates outside the active policy period are ineligible unless an\napprov",
+      "source_reference": "health_insurance_policy.pdf | Page 1 | Section 1: Policy Coverage Period and Eligibility",
+      "query_used": "coverage and exclusions for Elective Cosmetic Rhinoplasty"
+    }
+  ],
+  "policy_retrieval_error": null,
+  "preliminary_claim_assessment": {
+    "status": "FURTHER_REVIEW_REQUIRED",
+    "summary": "Further human review is required before processing this claim. Detected 1 missing mandatory document(s), 0 missing required field(s), and 4 data/rule inconsistenc(ies), with 4 relevant policy clause(s) retrieved for reviewer reference.",
+    "requires_human_review": true,
+    "workflow_trace": [
+      "Node A: process_documents",
+      "Node B: retrieve_policy_clauses",
+      "Node C: validate_claim",
+      "Node D: generate_assessment"
+    ]
+  }
+}
