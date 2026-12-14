@@ -46,7 +46,7 @@ def parse_args(argv: List[str] | None = None) -> argparse.Namespace:
         "--claim-dir",
         type=Path,
         default=None,
-        help="Directory containing claim PDF documents (defaults to datasets/claim_valid).",
+        help="Directory containing claim PDF documents (defaults to datasets/claims/PDF clean samples).",
     )
     parser.add_argument(
         "--claim-files",
@@ -79,7 +79,15 @@ def main(argv: List[str] | None = None) -> int:
     """CLI entry point."""
     args = parse_args(argv)
     if not args.claim_dir and not args.claim_files:
-        args.claim_dir = DATASETS_DIR / "claim_valid"
+        claims_pdf_dir = DATASETS_DIR / "claims" / "PDF"
+        if claims_pdf_dir.exists():
+            args.claim_files = [
+                claims_pdf_dir / "cms1500_claim_clean.pdf",
+                claims_pdf_dir / "itemized_invoice_clean.pdf",
+                claims_pdf_dir / "explanation_of_benefits_clean.pdf",
+            ]
+        else:
+            args.claim_dir = DATASETS_DIR / "claim_valid"
 
     try:
         claim_pdfs = collect_claim_pdfs(args.claim_dir, args.claim_files)

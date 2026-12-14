@@ -1,5 +1,9 @@
-"""PDF text extraction utility using PyMuPDF (fitz) with robust error handling."""
+"""PDF text extraction utility using PyMuPDF (pymupdf) with Tesseract OCR fallback."""
 
+import os
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -11,22 +15,38 @@ class PDFReadError(Exception):
 
 
 class PDFReader:
-    """Extracts page-by-page and full text from PDF files using PyMuPDF."""
+    """Extracts page-by-page and full text from PDF files using PyMuPDF + OCR fallback."""
+
+    MIN_SELECTABLE_TEXT_CHARS = 100
 
     @staticmethod
-    def extract_pages(pdf_path: str | Path) -> List[Dict[str, object]]:
-        """Extract text from each page of a PDF file.
+    def _ocr_page(page: pymupdf.Page) -> str:
+        """Run Tesseract OCR on a rendered PDF page if tesseract is installed."""
+        if not shutil.which("tesseract"):
+            return ""
+        tmp_file = tempfile.NamedTemporaryFile(suffix=".png", delete=False)
+        tmp_path = tmp_file.name
+        tmp_file.close()
+        try:
+            pixmap = page.get_pixmap(dpi=250)
+            pixmap.save(tmp_path)
+            result = subprocess.run(
+                ["tesseract", tmp_path, "stdout", "--psm", "6"],
+                capture_output=True,
+                text=True,
+                timeout=30,
+                check=False,
+            )
+            return result.stdout.strip() if result.returncode == 0 else ""
+        except Exception:
+            return ""
+        finally:
+            if os.path.exists(tmp_path):
+                os.unlink(tmp_path)
 
-        Args:
-            pdf_path: Path to the PDF file.
-
-        Returns:
-            List of dicts with keys 'page_number' (1-indexed) and 'text'.
-
-        Raises:
-            PDFReadError: If the file does not exist, is not a PDF, is encrypted,
-                corrupted, or contains no readable text.
-        """
+    @classmethod
+    def extract_pages(cls, pdf_path: str | Path) -> List[Dict[str, object]]:
+        """Extract text from each page of a PDF file, falling back to OCR for image PDFs."""
         path = Path(pdf_path)
         if not path.exists():
             raise PDFReadError(f"PDF file not found: {path}")
@@ -49,7 +69,12 @@ class PDFReader:
             pages: List[Dict[str, object]] = []
             for idx in range(doc.page_count):
                 page = doc.load_page(idx)
-                text = page.get_text("text") or ""
+                text = (page.get_text("text") or "").strip()
+                # If page has little/no selectable text (e.g. scanned PDF or watermark-only), use OCR
+                if len(text) < cls.MIN_SELECTABLE_TEXT_CHARS:
+                    ocr_text = cls._ocr_page(page)
+                    if len(ocr_text) > len(text):
+                        text = f"{text}\n{ocr_text}".strip() if text else ocr_text
                 pages.append({"page_number": idx + 1, "text": text})
             return pages
         except PDFReadError:
@@ -61,17 +86,7 @@ class PDFReader:
 
     @classmethod
     def extract_full_text(cls, pdf_path: str | Path) -> Tuple[str, int]:
-        """Extract concatenated text and page count from a PDF file.
-
-        Args:
-            pdf_path: Path to the PDF file.
-
-        Returns:
-            Tuple of (full_text, page_count).
-
-        Raises:
-            PDFReadError: If the PDF cannot be read or yields no text.
-        """
+        """Extract concatenated text and page count from a PDF file."""
         pages = cls.extract_pages(pdf_path)
         full_text = "\n".join(str(p["text"]) for p in pages).strip()
         if not full_text:

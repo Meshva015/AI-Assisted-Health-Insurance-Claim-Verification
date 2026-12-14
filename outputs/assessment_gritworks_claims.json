@@ -1,0 +1,147 @@
+{
+  "generated_at_utc": "2026-12-14T17:52:30.894724+00:00",
+  "disclaimer": "PRELIMINARY AI-ASSISTED VERIFICATION ONLY: This report is generated to assist human claim reviewers by highlighting extracted data, potential inconsistencies, and relevant policy clauses. It does NOT constitute an automated claim approval or rejection decision.",
+  "claim_and_patient_details": {
+    "patient_name": "Avery Morgan",
+    "policy_number": "CHP0842719",
+    "hospital_name": "Alder Creek Medical Group",
+    "admission_date": "2026-04-15",
+    "discharge_date": "2026-04-15",
+    "policy_start_date": null,
+    "policy_end_date": null,
+    "diagnosis": "99213 Established patient office visit",
+    "treatment_details": "99213 Established patient office visit",
+    "total_invoice_amount": 600.0,
+    "claim_amount": 600.0
+  },
+  "extracted_information": [
+    {
+      "file_name": "cms1500_claim_clean.pdf",
+      "file_path": "D:\\new task\\datasets\\claims\\PDF\\cms1500_claim_clean.pdf",
+      "document_type": "claim_form",
+      "page_count": 1,
+      "raw_text_length": 4473,
+      "patient_name": "Avery Morgan",
+      "policy_number": null,
+      "hospital_name": "Alder Creek Medical Group",
+      "admission_date": null,
+      "discharge_date": null,
+      "policy_start_date": null,
+      "policy_end_date": null,
+      "diagnosis": null,
+      "treatment_details": null,
+      "total_invoice_amount": null,
+      "claim_amount": null,
+      "extraction_error": null
+    },
+    {
+      "file_name": "itemized_invoice_clean.pdf",
+      "file_path": "D:\\new task\\datasets\\claims\\PDF\\itemized_invoice_clean.pdf",
+      "document_type": "hospital_invoice",
+      "page_count": 1,
+      "raw_text_length": 1190,
+      "patient_name": "Avery Morgan",
+      "policy_number": "CHP0842719",
+      "hospital_name": "Alder Creek Medical Group",
+      "admission_date": "2026-04-15",
+      "discharge_date": "2026-04-15",
+      "policy_start_date": null,
+      "policy_end_date": null,
+      "diagnosis": "99213 Established patient office visit",
+      "treatment_details": "99213 Established patient office visit",
+      "total_invoice_amount": 600.0,
+      "claim_amount": null,
+      "extraction_error": null
+    },
+    {
+      "file_name": "explanation_of_benefits_clean.pdf",
+      "file_path": "D:\\new task\\datasets\\claims\\PDF\\explanation_of_benefits_clean.pdf",
+      "document_type": "explanation_of_benefits",
+      "page_count": 2,
+      "raw_text_length": 4630,
+      "patient_name": "Avery Morgan",
+      "policy_number": "CHP0842719",
+      "hospital_name": "Alder Creek Medical Group",
+      "admission_date": "2026-04-15",
+      "discharge_date": "2026-04-22",
+      "policy_start_date": null,
+      "policy_end_date": null,
+      "diagnosis": null,
+      "treatment_details": null,
+      "total_invoice_amount": null,
+      "claim_amount": 600.0,
+      "extraction_error": null
+    }
+  ],
+  "validation_results": {
+    "is_consistent": false,
+    "total_issues": 1,
+    "all_issues": [
+      {
+        "rule_id": "VAL-001",
+        "severity": "error",
+        "category": "missing_document",
+        "field_or_document": "discharge_summary",
+        "message": "Mandatory document 'discharge_summary' is missing from the claim submission.",
+        "details": {}
+      }
+    ]
+  },
+  "missing_documents_or_information": {
+    "missing_documents": [
+      "discharge_summary"
+    ],
+    "missing_fields": []
+  },
+  "identified_inconsistencies": [],
+  "relevant_insurance_policy_clauses": [
+    {
+      "clause_id": "CLAUSE-010",
+      "section_title": "5. Claim submission and required documents",
+      "page_number": 2,
+      "similarity_score": 0.2705,
+      "text": "FICTIONAL SAMPLE \u2014 NOT VALID FOR REAL INSURANCE USE\nPage 2\n5. Claim submission and required documents\nFor a reimbursement claim, the claimant should submit, as applicable:\n\u2022 Completed and signed claim form.\n\u2022 Health card or policy schedule showing the policy number and insured person.\n\u2022 Final hospital bill with itemised charges and payment receipts.\n\u2022 Discharge summary showing admission date, discharge date, diagnosis and treatment.\n\u2022 Prescriptio",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 2 | General Policy Terms",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-006",
+      "section_title": "3. Waiting periods",
+      "page_number": 1,
+      "similarity_score": 0.2091,
+      "text": "nsured per day; ICU up to 2% of sum insured per day.\n3. Waiting periods\na. Initial waiting period: 30 days from the first policy commencement date; accidents are exempt from this initial waiting\nperiod.\nb. Specified illness waiting period: 24 months for selected conditions and procedures stated in the schedule, unless\ncontinuity or applicable rules waive it.\nc. Pre-existing disease waiting period: 36 months from the first policy commencement date",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-012",
+      "section_title": "6. Claim amount and admissibility checks",
+      "page_number": 2,
+      "similarity_score": 0.1142,
+      "text": "shless claim, pre-authorisation and hospital-submitted records may be required. The exact documents depend\non claim type and circumstances.\n6. Claim amount and admissibility checks\nThe admissible amount is the eligible, reasonable and customary expense after applying the sum insured, benefit limits,\nroom limits, waiting periods, exclusions, co-payment or deductible (if shown in the policy schedule), and any prior\npayments. The submitted claim amo",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 2 | General Policy Terms",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-008",
+      "section_title": "General Policy Terms",
+      "page_number": 1,
+      "similarity_score": 0.1104,
+      "text": "y an applicable written\nendorsement: (1) non-medical or personal comfort items; (2) cosmetic or aesthetic treatment not required to restore\nfunction after an accident or illness; (3) routine dental treatment unless hospitalisation is medically necessary due to an\naccident or covered illness; (4) unproven or experimental treatment; (5) treatment for intentionally self-inflicted injury; (6)\ntreatment arising from professional participation in hazar",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
+      "query_used": "treatment procedure coverage 99213 Established patient office visit"
+    }
+  ],
+  "policy_retrieval_error": null,
+  "preliminary_claim_assessment": {
+    "status": "FURTHER_REVIEW_REQUIRED",
+    "summary": "Further human review is required before processing this claim. Detected 1 missing mandatory document(s), 0 missing required field(s), and 0 data/rule inconsistenc(ies), with 4 relevant policy clause(s) retrieved for reviewer reference.",
+    "requires_human_review": true,
+    "workflow_trace": [
+      "Node A: process_documents",
+      "Node B: retrieve_policy_clauses",
+      "Node C: validate_claim",
+      "Node D: generate_assessment"
+    ]
+  }
+}
