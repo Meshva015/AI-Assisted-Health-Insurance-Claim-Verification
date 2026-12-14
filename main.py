@@ -3,10 +3,13 @@
 import argparse
 import json
 import sys
+import warnings
 from pathlib import Path
 from typing import List
 
-from src.config import DEFAULT_TOP_K_CLAUSES
+warnings.filterwarnings("ignore", message=".*allowed_objects.*")
+
+from src.config import DATASETS_DIR, DEFAULT_TOP_K_CLAUSES
 from src.workflow.graph import ClaimVerificationWorkflow
 
 
@@ -32,13 +35,18 @@ def collect_claim_pdfs(claim_dir: Path | None, claim_files: List[Path] | None) -
 
 def parse_args(argv: List[str] | None = None) -> argparse.Namespace:
     """Parse CLI arguments."""
+    default_policy = DATASETS_DIR / "policy" / "synthetic_health_insurance_policy.pdf"
+    if not default_policy.exists():
+        default_policy = DATASETS_DIR / "policy" / "policy.pdf"
+
     parser = argparse.ArgumentParser(
         description="AI-Assisted Health Insurance Claim Verification System (LangGraph + TF-IDF RAG)"
     )
     parser.add_argument(
         "--claim-dir",
         type=Path,
-        help="Directory containing claim PDF documents (e.g., datasets/claim_valid).",
+        default=None,
+        help="Directory containing claim PDF documents (defaults to datasets/claim_valid).",
     )
     parser.add_argument(
         "--claim-files",
@@ -49,7 +57,7 @@ def parse_args(argv: List[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--policy",
         type=Path,
-        required=True,
+        default=default_policy,
         help="Path to the insurance policy PDF document.",
     )
     parser.add_argument(
@@ -71,8 +79,7 @@ def main(argv: List[str] | None = None) -> int:
     """CLI entry point."""
     args = parse_args(argv)
     if not args.claim_dir and not args.claim_files:
-        print("Error: Provide --claim-dir or --claim-files.", file=sys.stderr)
-        return 1
+        args.claim_dir = DATASETS_DIR / "claim_valid"
 
     try:
         claim_pdfs = collect_claim_pdfs(args.claim_dir, args.claim_files)
