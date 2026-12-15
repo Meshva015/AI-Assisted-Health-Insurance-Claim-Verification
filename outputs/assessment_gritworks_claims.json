@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-15T19:48:26.369092+00:00",
+  "generated_at_utc": "2026-12-15T19:55:23.137068+00:00",
   "disclaimer": "PRELIMINARY AI-ASSISTED VERIFICATION ONLY: This report is generated to assist human claim reviewers by highlighting extracted data, potential inconsistencies, and relevant policy clauses. It does NOT constitute an automated claim approval or rejection decision.",
   "claim_and_patient_details": {
     "patient_name": "Avery Morgan",
@@ -7,8 +7,6 @@
     "hospital_name": "Alder Creek Medical Group",
     "admission_date": "2026-04-15",
     "discharge_date": "2026-04-15",
-    "policy_start_date": null,
-    "policy_end_date": null,
     "diagnosis": "99213 Established patient office visit",
     "treatment_details": "99213 Established patient office visit",
     "total_invoice_amount": 600.0,
@@ -22,17 +20,7 @@
       "page_count": 1,
       "raw_text_length": 4473,
       "patient_name": "Avery Morgan",
-      "policy_number": null,
-      "hospital_name": "Alder Creek Medical Group",
-      "admission_date": null,
-      "discharge_date": null,
-      "policy_start_date": null,
-      "policy_end_date": null,
-      "diagnosis": null,
-      "treatment_details": null,
-      "total_invoice_amount": null,
-      "claim_amount": null,
-      "extraction_error": null
+      "hospital_name": "Alder Creek Medical Group"
     },
     {
       "file_name": "itemized_invoice_clean.pdf",
@@ -45,13 +33,9 @@
       "hospital_name": "Alder Creek Medical Group",
       "admission_date": "2026-04-15",
       "discharge_date": "2026-04-15",
-      "policy_start_date": null,
-      "policy_end_date": null,
       "diagnosis": "99213 Established patient office visit",
       "treatment_details": "99213 Established patient office visit",
-      "total_invoice_amount": 600.0,
-      "claim_amount": null,
-      "extraction_error": null
+      "total_invoice_amount": 600.0
     },
     {
       "file_name": "explanation_of_benefits_clean.pdf",
@@ -64,13 +48,7 @@
       "hospital_name": "Alder Creek Medical Group",
       "admission_date": "2026-04-15",
       "discharge_date": "2026-04-22",
-      "policy_start_date": null,
-      "policy_end_date": null,
-      "diagnosis": null,
-      "treatment_details": null,
-      "total_invoice_amount": null,
-      "claim_amount": 600.0,
-      "extraction_error": null
+      "claim_amount": 600.0
     }
   ],
   "validation_results": {
@@ -133,7 +111,6 @@
       "query_used": "treatment procedure coverage 99213 Established patient office visit"
     }
   ],
-  "policy_retrieval_error": null,
   "preliminary_claim_assessment": {
     "status": "FURTHER_REVIEW_REQUIRED",
     "summary": "Further human review is required before processing this claim. Detected 1 missing mandatory document(s), 0 missing required field(s), and 0 data/rule inconsistenc(ies), with 4 relevant policy clause(s) retrieved for reviewer reference.",

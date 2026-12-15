@@ -101,6 +101,15 @@ def validate_claim_node(state: ClaimVerificationState) -> Dict[str, Any]:
     }
 
 
+def _omit_nulls(obj: Any) -> Any:
+    """Recursively remove keys whose value is None so null fields are not shown in JSON output."""
+    if isinstance(obj, dict):
+        return {k: _omit_nulls(v) for k, v in obj.items() if v is not None}
+    if isinstance(obj, list):
+        return [_omit_nulls(item) for item in obj]
+    return obj
+
+
 def generate_assessment_node(state: ClaimVerificationState) -> Dict[str, Any]:
     """Node D: Compile the final structured JSON preliminary claim assessment."""
     trace = list(state.get("workflow_trace", []))
@@ -180,6 +189,6 @@ def generate_assessment_node(state: ClaimVerificationState) -> Dict[str, Any]:
     }
 
     return {
-        "final_assessment": final_assessment,
+        "final_assessment": _omit_nulls(final_assessment),
         "workflow_trace": trace,
     }
