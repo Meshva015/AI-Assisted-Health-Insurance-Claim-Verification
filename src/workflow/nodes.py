@@ -159,6 +159,7 @@ def generate_assessment_node(state: ClaimVerificationState) -> Dict[str, Any]:
         },
         "extracted_information": compact_docs,
         "validation_results": {
+            "validation_mode": validation.get("validation_mode", "multi_document_claim_package"),
             "is_consistent": is_consistent,
             "total_issues": validation.get("total_issues", 0),
             "all_issues": validation.get("all_issues", []),

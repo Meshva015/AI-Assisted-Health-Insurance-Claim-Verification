@@ -1,17 +1,75 @@
 """TF-IDF and cosine-similarity RAG retriever for insurance policy PDFs (Node B)."""
 
+import math
 import re
+from collections import Counter
 from pathlib import Path
 from typing import Dict, List
 
 import numpy as np
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
+
+try:
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.metrics.pairwise import cosine_similarity
+
+    _HAS_SKLEARN = True
+except ImportError:
+    _HAS_SKLEARN = False
 
 from src.config import DEFAULT_CHUNK_OVERLAP, DEFAULT_CHUNK_SIZE, DEFAULT_TOP_K_CLAUSES
 from src.models.schemas import PolicyClauseMatch
 from src.utilities.pdf_reader import PDFReader
 from src.utilities.text_cleaner import TextCleaner
+
+_ENGLISH_STOP_WORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "he",
+    "in", "is", "it", "its", "of", "on", "or", "that", "the", "to", "was", "were",
+    "will", "with", "this", "these", "those", "not", "no", "if", "when", "than",
+}
+
+
+class _NumpyTfidfIndex:
+    """Lightweight TF-IDF + cosine similarity fallback when scikit-learn DLLs are blocked."""
+
+    def __init__(self) -> None:
+        self.vocab: Dict[str, int] = {}
+        self.idf: np.ndarray | None = None
+
+    @staticmethod
+    def _tokenize(text: str) -> List[str]:
+        tokens = [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in _ENGLISH_STOP_WORDS]
+        bigrams = [f"{tokens[i]} {tokens[i + 1]}" for i in range(len(tokens) - 1)]
+        return tokens + bigrams
+
+    def fit_transform(self, documents: List[str]) -> np.ndarray:
+        tokenized_docs = [self._tokenize(doc) for doc in documents]
+        df: Counter[str] = Counter()
+        for tokens in tokenized_docs:
+            df.update(set(tokens))
+
+        self.vocab = {term: idx for idx, term in enumerate(sorted(df.keys()))}
+        n_docs = len(documents)
+        self.idf = np.array(
+            [math.log((1 + n_docs) / (1 + df[term])) + 1.0 for term in self.vocab],
+            dtype=np.float64,
+        )
+        return self._vectorize(tokenized_docs)
+
+    def transform(self, documents: List[str]) -> np.ndarray:
+        return self._vectorize([self._tokenize(doc) for doc in documents])
+
+    def _vectorize(self, tokenized_docs: List[List[str]]) -> np.ndarray:
+        matrix = np.zeros((len(tokenized_docs), len(self.vocab)), dtype=np.float64)
+        for row_idx, tokens in enumerate(tokenized_docs):
+            counts = Counter(tokens)
+            for term, count in counts.items():
+                col_idx = self.vocab.get(term)
+                if col_idx is not None:
+                    matrix[row_idx, col_idx] = count * self.idf[col_idx]
+            norm = np.linalg.norm(matrix[row_idx])
+            if norm > 0:
+                matrix[row_idx] /= norm
+        return matrix
 
 
 class PolicyRAGRetriever:
@@ -27,11 +85,14 @@ class PolicyRAGRetriever:
         self.chunk_size = chunk_size
         self.chunk_overlap = chunk_overlap
         self.chunks: List[Dict[str, object]] = []
-        self.vectorizer = TfidfVectorizer(
-            stop_words="english",
-            ngram_range=(1, 2),
-            lowercase=True,
-        )
+        if _HAS_SKLEARN:
+            self.vectorizer = TfidfVectorizer(
+                stop_words="english",
+                ngram_range=(1, 2),
+                lowercase=True,
+            )
+        else:
+            self.vectorizer = _NumpyTfidfIndex()
         self.tfidf_matrix = None
         self._build_index()
 
@@ -95,7 +156,10 @@ class PolicyRAGRetriever:
             return []
 
         query_vec = self.vectorizer.transform([query])
-        scores = cosine_similarity(query_vec, self.tfidf_matrix).flatten()
+        if _HAS_SKLEARN:
+            scores = cosine_similarity(query_vec, self.tfidf_matrix).flatten()
+        else:
+            scores = (self.tfidf_matrix @ query_vec.T).flatten()
         ranked_indices = np.argsort(scores)[::-1]
 
         results: List[PolicyClauseMatch] = []

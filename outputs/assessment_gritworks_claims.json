@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T17:52:30.894724+00:00",
+  "generated_at_utc": "2026-12-15T19:48:26.369092+00:00",
   "disclaimer": "PRELIMINARY AI-ASSISTED VERIFICATION ONLY: This report is generated to assist human claim reviewers by highlighting extracted data, potential inconsistencies, and relevant policy clauses. It does NOT constitute an automated claim approval or rejection decision.",
   "claim_and_patient_details": {
     "patient_name": "Avery Morgan",
@@ -74,12 +74,13 @@
     }
   ],
   "validation_results": {
+    "validation_mode": "multi_document_claim_package",
     "is_consistent": false,
     "total_issues": 1,
     "all_issues": [
       {
         "rule_id": "VAL-001",
-        "severity": "error",
+        "severity": "medium",
         "category": "missing_document",
         "field_or_document": "discharge_summary",
         "message": "Mandatory document 'discharge_summary' is missing from the claim submission.",
@@ -99,7 +100,7 @@
       "clause_id": "CLAUSE-010",
       "section_title": "5. Claim submission and required documents",
       "page_number": 2,
-      "similarity_score": 0.2705,
+      "similarity_score": 0.2591,
       "text": "FICTIONAL SAMPLE \u2014 NOT VALID FOR REAL INSURANCE USE\nPage 2\n5. Claim submission and required documents\nFor a reimbursement claim, the claimant should submit, as applicable:\n\u2022 Completed and signed claim form.\n\u2022 Health card or policy schedule showing the policy number and insured person.\n\u2022 Final hospital bill with itemised charges and payment receipts.\n\u2022 Discharge summary showing admission date, discharge date, diagnosis and treatment.\n\u2022 Prescriptio",
       "source_reference": "synthetic_health_insurance_policy.pdf | Page 2 | General Policy Terms",
       "query_used": "claim submission required documents hospitalization waiting period"
@@ -108,7 +109,7 @@
       "clause_id": "CLAUSE-006",
       "section_title": "3. Waiting periods",
       "page_number": 1,
-      "similarity_score": 0.2091,
+      "similarity_score": 0.1913,
       "text": "nsured per day; ICU up to 2% of sum insured per day.\n3. Waiting periods\na. Initial waiting period: 30 days from the first policy commencement date; accidents are exempt from this initial waiting\nperiod.\nb. Specified illness waiting period: 24 months for selected conditions and procedures stated in the schedule, unless\ncontinuity or applicable rules waive it.\nc. Pre-existing disease waiting period: 36 months from the first policy commencement date",
       "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
       "query_used": "claim submission required documents hospitalization waiting period"
@@ -117,7 +118,7 @@
       "clause_id": "CLAUSE-012",
       "section_title": "6. Claim amount and admissibility checks",
       "page_number": 2,
-      "similarity_score": 0.1142,
+      "similarity_score": 0.1051,
       "text": "shless claim, pre-authorisation and hospital-submitted records may be required. The exact documents depend\non claim type and circumstances.\n6. Claim amount and admissibility checks\nThe admissible amount is the eligible, reasonable and customary expense after applying the sum insured, benefit limits,\nroom limits, waiting periods, exclusions, co-payment or deductible (if shown in the policy schedule), and any prior\npayments. The submitted claim amo",
       "source_reference": "synthetic_health_insurance_policy.pdf | Page 2 | General Policy Terms",
       "query_used": "claim submission required documents hospitalization waiting period"
@@ -126,7 +127,7 @@
       "clause_id": "CLAUSE-008",
       "section_title": "General Policy Terms",
       "page_number": 1,
-      "similarity_score": 0.1104,
+      "similarity_score": 0.1008,
       "text": "y an applicable written\nendorsement: (1) non-medical or personal comfort items; (2) cosmetic or aesthetic treatment not required to restore\nfunction after an accident or illness; (3) routine dental treatment unless hospitalisation is medically necessary due to an\naccident or covered illness; (4) unproven or experimental treatment; (5) treatment for intentionally self-inflicted injury; (6)\ntreatment arising from professional participation in hazar",
       "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
       "query_used": "treatment procedure coverage 99213 Established patient office visit"

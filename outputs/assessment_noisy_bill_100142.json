@@ -1,0 +1,129 @@
+{
+  "generated_at_utc": "2026-12-15T19:48:17.107498+00:00",
+  "disclaimer": "PRELIMINARY AI-ASSISTED VERIFICATION ONLY: This report is generated to assist human claim reviewers by highlighting extracted data, potential inconsistencies, and relevant policy clauses. It does NOT constitute an automated claim approval or rejection decision.",
+  "claim_and_patient_details": {
+    "patient_name": "Neha Gupta",
+    "policy_number": "MRN-2019384",
+    "hospital_name": "Apollo Health City",
+    "admission_date": "2026-05-22",
+    "discharge_date": "2026-05-22",
+    "policy_start_date": null,
+    "policy_end_date": null,
+    "diagnosis": "Essential Hypertension",
+    "treatment_details": null,
+    "total_invoice_amount": 1386.0,
+    "claim_amount": null
+  },
+  "extracted_information": [
+    {
+      "file_name": "med_doc_bill_100142_noisy.jpg",
+      "file_path": "D:\\new task\\datasets\\noisy_medical_documents\\bills\\med_doc_bill_100142_noisy.jpg",
+      "document_type": "hospital_invoice",
+      "page_count": 1,
+      "raw_text_length": 643,
+      "patient_name": "Neha Gupta",
+      "policy_number": "MRN-2019384",
+      "hospital_name": "Apollo Health City",
+      "admission_date": "2026-05-22",
+      "discharge_date": "2026-05-22",
+      "policy_start_date": null,
+      "policy_end_date": null,
+      "diagnosis": "Essential Hypertension",
+      "treatment_details": null,
+      "total_invoice_amount": 1386.0,
+      "claim_amount": null,
+      "extraction_error": null
+    }
+  ],
+  "validation_results": {
+    "validation_mode": "single_document_verification",
+    "is_consistent": false,
+    "total_issues": 3,
+    "all_issues": [
+      {
+        "rule_id": "VAL-001",
+        "severity": "low",
+        "category": "missing_document",
+        "field_or_document": "claim_form",
+        "message": "Companion document 'claim_form' was not included in this single-document check.",
+        "details": {}
+      },
+      {
+        "rule_id": "VAL-001",
+        "severity": "low",
+        "category": "missing_document",
+        "field_or_document": "discharge_summary",
+        "message": "Companion document 'discharge_summary' was not included in this single-document check.",
+        "details": {}
+      },
+      {
+        "rule_id": "VAL-002",
+        "severity": "low",
+        "category": "missing_field",
+        "field_or_document": "claim_amount",
+        "message": "Required claim field 'claim_amount' is not present in the provided document(s).",
+        "details": {}
+      }
+    ]
+  },
+  "missing_documents_or_information": {
+    "missing_documents": [
+      "claim_form",
+      "discharge_summary"
+    ],
+    "missing_fields": [
+      "claim_amount"
+    ]
+  },
+  "identified_inconsistencies": [],
+  "relevant_insurance_policy_clauses": [
+    {
+      "clause_id": "CLAUSE-010",
+      "section_title": "5. Claim submission and required documents",
+      "page_number": 2,
+      "similarity_score": 0.2591,
+      "text": "FICTIONAL SAMPLE \u2014 NOT VALID FOR REAL INSURANCE USE\nPage 2\n5. Claim submission and required documents\nFor a reimbursement claim, the claimant should submit, as applicable:\n\u2022 Completed and signed claim form.\n\u2022 Health card or policy schedule showing the policy number and insured person.\n\u2022 Final hospital bill with itemised charges and payment receipts.\n\u2022 Discharge summary showing admission date, discharge date, diagnosis and treatment.\n\u2022 Prescriptio",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 2 | General Policy Terms",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-006",
+      "section_title": "3. Waiting periods",
+      "page_number": 1,
+      "similarity_score": 0.1913,
+      "text": "nsured per day; ICU up to 2% of sum insured per day.\n3. Waiting periods\na. Initial waiting period: 30 days from the first policy commencement date; accidents are exempt from this initial waiting\nperiod.\nb. Specified illness waiting period: 24 months for selected conditions and procedures stated in the schedule, unless\ncontinuity or applicable rules waive it.\nc. Pre-existing disease waiting period: 36 months from the first policy commencement date",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-003",
+      "section_title": "2. Key benefits",
+      "page_number": 1,
+      "similarity_score": 0.1226,
+      "text": "g defines a fictional set of coverage rules for testing a health-insurance claim verification workflow.\nThe policy is assumed to cover eligible medically necessary inpatient treatment in India, subject to the limits, exclusions,\nwaiting periods and documentation requirements below. If a claim record contains different policy details, treat the\nmismatch as a validation issue rather than assuming this sample policy applies.\n2. Key benefits\nBenefit",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
+      "query_used": "coverage and exclusions for Essential Hypertension"
+    },
+    {
+      "clause_id": "CLAUSE-002",
+      "section_title": "1. Purpose and interpretation",
+      "page_number": 1,
+      "similarity_score": 0.1065,
+      "text": "026\nSum insured: INR 500,000 (five lakh) per policy year\nIMPORTANT: THIS IS A FICTIONAL, SYNTHETIC POLICY DOCUMENT CREATED ONLY FOR EDUCATIONAL AND\nSOFTWARE-TESTING PURPOSES. It is not an insurance contract, does not represent an actual insurer or\nproduct, and must not be used to make real coverage or payment decisions.\n1. Purpose and interpretation\nThis sample wording defines a fictional set of coverage rules for testing a health-insurance claim",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
+      "query_used": "coverage and exclusions for Essential Hypertension"
+    }
+  ],
+  "policy_retrieval_error": null,
+  "preliminary_claim_assessment": {
+    "status": "FURTHER_REVIEW_REQUIRED",
+    "summary": "Further human review is required before processing this claim. Detected 2 missing mandatory document(s), 1 missing required field(s), and 0 data/rule inconsistenc(ies), with 4 relevant policy clause(s) retrieved for reviewer reference.",
+    "requires_human_review": true,
+    "workflow_trace": [
+      "Node A: process_documents",
+      "Node B: retrieve_policy_clauses",
+      "Node C: validate_claim",
+      "Node D: generate_assessment"
+    ]
+  }
+}

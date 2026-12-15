@@ -30,16 +30,18 @@ class ClaimValidator:
         extracted_documents: List[Dict[str, Any]],
         consolidated_claim: Dict[str, Any],
     ) -> Dict[str, Any]:
-        """Run all validation rules and return structured findings."""
+        """Run all validation rules and return structured, dataset-aware findings."""
         issues: List[ValidationIssue] = []
+        valid_docs = [doc for doc in extracted_documents if not doc.get("extraction_error")]
+        is_single_doc_input = len(valid_docs) == 1
 
-        # 0. Check for unreadable/invalid PDFs
+        # 0. Check for unreadable/invalid files
         for doc in extracted_documents:
             if doc.get("extraction_error"):
                 issues.append(
                     ValidationIssue(
                         rule_id="VAL-000",
-                        severity="error",
+                        severity="high",
                         category="unreadable_document",
                         field_or_document=str(doc.get("file_name", "unknown")),
                         message=f"Document could not be read: {doc['extraction_error']}",
@@ -48,22 +50,23 @@ class ClaimValidator:
                 )
 
         # 1. Mandatory document availability
-        present_doc_types = {
-            doc.get("document_type")
-            for doc in extracted_documents
-            if not doc.get("extraction_error")
-        }
+        present_doc_types = {doc.get("document_type") for doc in valid_docs}
         missing_documents = [
             doc_type for doc_type in MANDATORY_DOCUMENT_TYPES if doc_type not in present_doc_types
         ]
         for doc_type in missing_documents:
+            doc_severity = "low" if is_single_doc_input else "medium"
             issues.append(
                 ValidationIssue(
                     rule_id="VAL-001",
-                    severity="error",
+                    severity=doc_severity,
                     category="missing_document",
                     field_or_document=doc_type,
-                    message=f"Mandatory document '{doc_type}' is missing from the claim submission.",
+                    message=(
+                        f"Companion document '{doc_type}' was not included in this single-document check."
+                        if is_single_doc_input
+                        else f"Mandatory document '{doc_type}' is missing from the claim submission."
+                    ),
                 )
             )
 
@@ -74,18 +77,18 @@ class ClaimValidator:
             if consolidated_claim.get(field) is None or str(consolidated_claim.get(field)).strip() == ""
         ]
         for field in missing_fields:
+            field_severity = "low" if (is_single_doc_input and field == "claim_amount") else "medium"
             issues.append(
                 ValidationIssue(
                     rule_id="VAL-002",
-                    severity="error",
+                    severity=field_severity,
                     category="missing_field",
                     field_or_document=field,
-                    message=f"Required claim field '{field}' could not be extracted from any document.",
+                    message=f"Required claim field '{field}' is not present in the provided document(s).",
                 )
             )
 
         # 3. Cross-document consistency (patient_name, policy_number, hospital_name)
-        valid_docs = [doc for doc in extracted_documents if not doc.get("extraction_error")]
         for field_name, rule_id, message in self.CROSS_DOC_FIELDS:
             observed: Dict[str, List[str]] = {}
             for doc in valid_docs:
@@ -97,7 +100,7 @@ class ClaimValidator:
                 issues.append(
                     ValidationIssue(
                         rule_id=rule_id,
-                        severity="error",
+                        severity="high",
                         category="inconsistency",
                         field_or_document=field_name,
                         message=message,
@@ -115,7 +118,7 @@ class ClaimValidator:
             issues.append(
                 ValidationIssue(
                     rule_id="VAL-006A",
-                    severity="error",
+                    severity="medium",
                     category="date_validation",
                     field_or_document="admission_date",
                     message=f"Unparseable admission date: {consolidated_claim.get('admission_date')}",
@@ -125,7 +128,7 @@ class ClaimValidator:
             issues.append(
                 ValidationIssue(
                     rule_id="VAL-006B",
-                    severity="error",
+                    severity="medium",
                     category="date_validation",
                     field_or_document="discharge_date",
                     message=f"Unparseable discharge date: {consolidated_claim.get('discharge_date')}",
@@ -136,7 +139,7 @@ class ClaimValidator:
             issues.append(
                 ValidationIssue(
                     rule_id="VAL-006",
-                    severity="error",
+                    severity="high",
                     category="date_validation",
                     field_or_document="admission_date / discharge_date",
                     message=(
@@ -151,7 +154,7 @@ class ClaimValidator:
                 issues.append(
                     ValidationIssue(
                         rule_id="VAL-007",
-                        severity="error",
+                        severity="high",
                         category="date_validation",
                         field_or_document="admission_date",
                         message=(
@@ -164,7 +167,7 @@ class ClaimValidator:
                 issues.append(
                     ValidationIssue(
                         rule_id="VAL-008",
-                        severity="error",
+                        severity="high",
                         category="date_validation",
                         field_or_document="discharge_date",
                         message=(
@@ -183,7 +186,7 @@ class ClaimValidator:
                 issues.append(
                     ValidationIssue(
                         rule_id="VAL-009",
-                        severity="error",
+                        severity="high",
                         category="amount_mismatch",
                         field_or_document="total_invoice_amount / claim_amount",
                         message=(
@@ -205,6 +208,7 @@ class ClaimValidator:
         ]
 
         return {
+            "validation_mode": "single_document_verification" if is_single_doc_input else "multi_document_claim_package",
             "is_consistent": len(issues) == 0,
             "total_issues": len(issues),
             "missing_documents": missing_documents,
