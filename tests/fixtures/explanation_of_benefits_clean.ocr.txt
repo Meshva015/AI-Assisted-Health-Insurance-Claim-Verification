@@ -1,0 +1,70 @@
+GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-IN-04217
+CEDAR HEALTH PLAN EXPLANATION OF BENEFITS
+PO BOX 24170 | AUSTIN, TX 78755
+YOUR CLAIM AT A GLANCE
+Claim: CLM-260415-04217
+AVERY MORGAN Date processed: 04/22/2026
+4607 WILLOW BEND LN APT 204 Date of service: 04/15/2026
+AUSTIN, TX 78731 Billed: $600.00
+Plan paid: $326.00
+Your responsibility: $74.00
+SUBSCRIBER INFORMATION
+CEDAR CHOICE PPO - EMPLOYEE-ONLY COVERAGE Questions? (512) 555-0120
+Member ID: CHP0842719 Group: GRP-04217
+members.cedarhealth.example
+Dear Avery Morgan,
+An Explanation of Benefits (EOB) is a statement showing how claims were processed. This is not a bill. Your provider(s) may bill you directly for
+any amount you may owe. KEEP FOR YOUR RECORDS.
+HELPFUL INFORMATION
+Check the patient name, service date and provider on the claim-detail page.
+For questions about your benefits or a possible billing error, contact Member Services.
+This is an explanation of your benefits, not a request for payment.
+GLOSSARY OF TERMS - We have described some of the Deductible: The amount, if any, you must pay before we start
+terms used here to help you understand them, but you paying contract benefits. You do not send this amount to us.
+should make sure to read your benefit plan materials if you We subtract this amount from covered expenses on claims you
+have questions. and health care professionals send us. Some services can be
+Amount Billed: The amount your provider billed for the covered before the deductible is met.
+service(s) rendered. Non-Participating Provider: An out-of-network provider who
+Amount Covered (Allowed): Discounts, reductions, and does not accept rates for services we set to keep your costs
+amount covered (allowed) reflect the terms of your plan, and in down.
+the case of an in-network provider, the savings we have Out-of-Pocket Limit (Maximum): Once you pay this amount in
+negotiated with your provider. Your deductible, coinsurance deductibles, copayments and coinsurance for covered services,
+and copay are based on the allowed amount and the terms of we pay 100% of the allowed amount for covered services for
+your plan. Your share of coinsurance is a percentage of the the rest of the benefit period.
+allowed amount after the deductible is met. Participating Provider: An in-network or out-of-network
+Coinsurance: The percentage of the allowed amount you pay provider who accepts agreed-upon rates for services.
+as your share of the eth For example, if your plan pays 80% of Your Total Costs: This is the sum of your copay, deductible
+the allowed amount, 20% would be your coinsurance. and coinsurance. It also includes any amounts not covered by
+Copay Amount (Also known as Copayment): The set fee your health plan. Amounts that a non-participating provider may
+you pay each time you receive a certain service. Some plans bill you are not part of this.
+do not have copayments.
+Cedar Health Plan | Member Services: (512) 555-0120 | members.cedarhealth.example
+GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-IN-04217
+GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-IN-04217
+CEDAR H EALTH PLAN SUBSCRIBER INFORMATION
+CEDAR CHOICE PPO
+Member: CHP0842719 Group: GRP-04217
+CLAIM DETAIL (1 of 1) Member Services: (512) 555-0120
+PATIENT: AVERY MORGAN $600.00
+PROVIDER: ALDER CREEK MEDICAL GROUP Discounts and Reductions - $200.00
+CLAIM #: CLM-260415-04217 PROCESSED: 04/22/2026 7
+Health Plan Responsibility - $326.00
+‘You may owe your healthcare providerfor these services —©==$74.00
+YOUR BENEFITS APPLIED
+. . Amount
+. on Service Discounts and Health Plan
+Service Description : Covered aa
+Dates Reductions (Allowed) Responsibility |
+Office visit 04/15/2026 250.00 70.00 180.00 150.00 0.00 30.00 0.00 0.00 30.00
+CBC / differential 04/15/2026 100.00 30.00 70.00 56.00 0.00 0.00 14.00 0.00 14.00
+Metabolic panel 04/15/2026 250.00 100.00 150.00 120.00 0.00 0.00 30.00 0.00 30.00
+CLAIM TOTALS $600.00 $200.00 $400.00 $326.00 $0.00 $30.00 $44.00 $0.00 $74.00
+Approved payment: $326.00 to ALDER CREEK MEDICAL GROUP on 04/22/2026.
+The $200.00 contractual reduction is not owed by the patient.
+The deductible was met before this claim. Office visit: $30 copay. Laboratory services: 20% coinsurance.
+Your $74.00 responsibility includes the $30.00 already paid at the visit. Remaining provider balance: $44.00.
+Benefit period: 01/01/2026 - 12/31/2026
+Year-to-date out-of-pocket: $524.00 of $6,000.00 maximum.
+Prior accumulated amount $450.00 + this claim $74.00 = $524.00.
+THIS IS NOT A BILL. Keep this explanation with your provider invoice and payment records.
+GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-IN-04217

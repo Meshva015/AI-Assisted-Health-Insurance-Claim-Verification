@@ -1,0 +1,32 @@
+GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-IN-04217
+IF PAYING BY CREDIT CARD, FILL OUT BELOW
+CHECK CARD USING DISCOVER ANIERICAN|
+ALDER CREEK MEDICAL GROUP “ewes =
+CARD NUMBER EXP. DATE
+& Billing Questions ?
+Billing questions: (512) 555-0170 STATEMENT DATE ACCOUNT NUMBER PLEASE PAY THIS AMOUNT
+Monday - Friday, 8am - 5pm CT 04/24/2026 PT-04217 $44.00
+Please contact us to update your address or insurance. Pay Online: DATE DUE
+Ss billing.aldercreek.example 05/15/2026
+AVERY MORGAN ALDER CREEK MEDICAL GROUP
+4607 WILLOW BEND LN APT 204 PO BOX 04217
+AUSTIN, TX 78731 AUSTIN, TX 78755
+PATIENT STATEMENT
+ACCOUNT NUMBER PATIENT NAME PROVIDER NAME
+PT-04217 AVERY MORGAN ALDER CREEK MEDICAL
+Date Description Charges/Payments
+SERVICES ON 04/15/2026 | CLAIM CLM-260415-04217
+04/15/26 Office visit and laboratory services $600.00
+04/15/26 Patient payment - office copay $-30.00
+04/22/26 Cedar Health Plan payment $-326.00
+04/22/26 Contractual adjustment - not patient responsibility $-200.00
+BALANCE DUE: $44.00
+Total patient responsibility per EOB: $74.00.
+Less $30.00 paid at the visit. Remaining balance: $44.00.
+Member CHP0842719 | Group GRP-04217
+Insurance has processed this claim. Please retain this statement with your Explanation of Benefits.
+Pay re at billing.aldercreek.example BILLING INQUIRIES: (512) 555-0170
+ormal ' payment coupon above. . billing@aldercreek.example
+Please include account PT-04217 with payment.
+1200 Ridgeline Dr Ste 210 | Austin, TX 78731
+GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-IN-04217

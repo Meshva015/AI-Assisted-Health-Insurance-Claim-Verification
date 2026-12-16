@@ -25,6 +25,33 @@ class ExtractedDocument:
     treatment_details: Optional[str] = None
     total_invoice_amount: Optional[float] = None
     claim_amount: Optional[float] = None
+    # Identifiers
+    member_id: Optional[str] = None
+    group_number: Optional[str] = None
+    claim_id: Optional[str] = None
+    invoice_number: Optional[str] = None
+    patient_account: Optional[str] = None
+    policy_account: Optional[str] = None
+    insurer_name: Optional[str] = None
+    plan_name: Optional[str] = None
+    # Additional dates
+    service_date: Optional[str] = None
+    invoice_date: Optional[str] = None
+    processed_date: Optional[str] = None
+    statement_date: Optional[str] = None
+    due_date: Optional[str] = None
+    # Additional clinical / financial details
+    diagnosis_code: Optional[str] = None
+    amount_paid: Optional[float] = None
+    plan_paid: Optional[float] = None
+    patient_responsibility: Optional[float] = None
+    balance_due: Optional[float] = None
+    premium_amount: Optional[float] = None
+    service_lines: List[Dict[str, Any]] = field(default_factory=list)
+    # OCR metadata (None when the PDF had a usable text layer)
+    ocr_used: bool = False
+    ocr_quality: Optional[float] = None
+    extraction_warnings: List[str] = field(default_factory=list)
     extraction_error: Optional[str] = None
 
     def to_dict(self) -> Dict[str, Any]:

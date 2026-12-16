@@ -1,0 +1,25 @@
+GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-IN-04217
+Bill From Bill To INVOICE NUMBER
+ALDER CREEK MEDICAL GROUP AVERY MORGAN MI-260416-04217
+LENA PARK MD 4607 WILLOW BEND LN APT 204 | ice date: 04/16/2026
+1200 RIDGELINE DR STE 210 AUSTIN, TX 78731 nvolee dare:
+AUSTIN, TX 78731 CHP0842719 Service date: 04/15/2026
+(512) 555-0170 PT-04217
+Claim reference: CLM-260415-04217
+Medical Services Performed Rate Total
+99213 Established patient office visit $250.00 $250.00
+85025 CBC with automated differential $100.00 $100.00
+80053 Comprehensive metabolic panel $250.00 $250.00
+Units: 1 per line | Place of service: Office (11) a ee
+TOTAL CHARGES $600.00
+Patient payment received 04/15/2026 $30.00
+Charges less patient deposit $570.00
+INSURANCE PROCESSING
+Primary plan: Cedar Choice PPO / CEDAR HEALTH PLAN
+Member CHP0842719 | Group GRP-04217
+Insurance payment and contractual adjustments are pending as of this invoice date.
+The $570.00 shown above is not the final amount owed by the patient.
+A separate patient statement follows insurance adjudication.
+Questions: billing.aldercreek.example | (512) 555-0170
+Page 1 of 1
+GRITWORKS SYNTHETIC SAMPLE | NOT AN ISSUED RECORD | GW-IN-04217

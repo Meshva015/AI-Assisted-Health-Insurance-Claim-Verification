@@ -1,0 +1,241 @@
+{
+  "generated_at_utc": "2026-12-16T06:35:17.522340+00:00",
+  "disclaimer": "PRELIMINARY AI-ASSISTED VERIFICATION ONLY: This report is generated to assist human claim reviewers by highlighting extracted data, potential inconsistencies, and relevant policy clauses. It does NOT constitute an automated claim approval or rejection decision.",
+  "claim_and_patient_details": {
+    "patient_name": "Avery Morgan",
+    "policy_number": "CHP0842719",
+    "member_id": "CHP0842719",
+    "group_number": "GRP-04217",
+    "claim_id": "CLM-260415-04217",
+    "patient_account": "PT-04217",
+    "insurer_name": "Cedar Health Plan",
+    "plan_name": "Cedar Choice PPO",
+    "hospital_name": "Alder Creek Medical Group",
+    "admission_date": "2026-04-15",
+    "discharge_date": "2026-04-15",
+    "policy_start_date": "2026-01-01",
+    "policy_end_date": "2026-12-31",
+    "diagnosis": "R53.83 - Other fatigue",
+    "treatment_details": "99213 Established patient office visit; 85025 CBC with automated differential; 80053 Comprehensive metabolic panel",
+    "total_invoice_amount": 600.0,
+    "claim_amount": 600.0,
+    "plan_paid": 326.0,
+    "patient_responsibility": 74.0,
+    "balance_due": 570.0
+  },
+  "extracted_information": [
+    {
+      "file_name": "cms1500_claim_clean.pdf",
+      "file_path": "D:\\new task\\datasets\\claims\\PDF\\cms1500_claim_clean.pdf",
+      "document_type": "claim_form",
+      "page_count": 1,
+      "raw_text_length": 5131,
+      "patient_name": "Avery Morgan",
+      "policy_number": "CHP0842719",
+      "hospital_name": "Alder Creek Medical Group",
+      "admission_date": "2026-04-15",
+      "discharge_date": "2026-04-15",
+      "diagnosis": "R53.83",
+      "treatment_details": "99213; 85025",
+      "claim_amount": 600.0,
+      "member_id": "CHP0842719",
+      "group_number": "GRP-04217",
+      "claim_id": "CLM-260415-04217",
+      "insurer_name": "Cedar Health Plan",
+      "plan_name": "Cedar Choice PPO",
+      "service_date": "2026-04-15",
+      "diagnosis_code": "R53.83",
+      "amount_paid": 30.0,
+      "service_lines": [
+        {
+          "code": "99213",
+          "service_date": "2026-04-15",
+          "charge": 250.0
+        },
+        {
+          "code": "85025",
+          "service_date": "2026-04-15",
+          "charge": 100.0
+        }
+      ],
+      "ocr_used": true,
+      "ocr_quality": 0.654,
+      "extraction_warnings": []
+    },
+    {
+      "file_name": "itemized_invoice_clean.pdf",
+      "file_path": "D:\\new task\\datasets\\claims\\PDF\\itemized_invoice_clean.pdf",
+      "document_type": "hospital_invoice",
+      "page_count": 1,
+      "raw_text_length": 1170,
+      "patient_name": "Avery Morgan",
+      "policy_number": "CHP0842719",
+      "hospital_name": "Alder Creek Medical Group",
+      "admission_date": "2026-04-15",
+      "discharge_date": "2026-04-15",
+      "diagnosis": "R53.83 - Other fatigue",
+      "treatment_details": "99213 Established patient office visit; 85025 CBC with automated differential; 80053 Comprehensive metabolic panel",
+      "total_invoice_amount": 600.0,
+      "member_id": "CHP0842719",
+      "group_number": "GRP-04217",
+      "claim_id": "CLM-260415-04217",
+      "invoice_number": "MI-260416-04217",
+      "patient_account": "PT-04217",
+      "insurer_name": "Cedar Health Plan",
+      "plan_name": "Cedar Choice PPO",
+      "service_date": "2026-04-15",
+      "invoice_date": "2026-04-16",
+      "diagnosis_code": "R53.83",
+      "amount_paid": 30.0,
+      "balance_due": 570.0,
+      "service_lines": [
+        {
+          "code": "99213",
+          "description": "Established patient office visit",
+          "rate": 250.0,
+          "charge": 250.0
+        },
+        {
+          "code": "85025",
+          "description": "CBC with automated differential",
+          "rate": 100.0,
+          "charge": 100.0
+        },
+        {
+          "code": "80053",
+          "description": "Comprehensive metabolic panel",
+          "rate": 250.0,
+          "charge": 250.0
+        }
+      ],
+      "ocr_used": true,
+      "ocr_quality": 0.873,
+      "extraction_warnings": []
+    },
+    {
+      "file_name": "explanation_of_benefits_clean.pdf",
+      "file_path": "D:\\new task\\datasets\\claims\\PDF\\explanation_of_benefits_clean.pdf",
+      "document_type": "explanation_of_benefits",
+      "page_count": 2,
+      "raw_text_length": 5432,
+      "patient_name": "Avery Morgan",
+      "policy_number": "CHP0842719",
+      "hospital_name": "Alder Creek Medical Group",
+      "admission_date": "2026-04-15",
+      "discharge_date": "2026-04-15",
+      "policy_start_date": "2026-01-01",
+      "policy_end_date": "2026-12-31",
+      "treatment_details": "Office visit; CBC / differential; Metabolic panel",
+      "claim_amount": 600.0,
+      "member_id": "CHP0842719",
+      "group_number": "GRP-04217",
+      "claim_id": "CLM-260415-04217",
+      "insurer_name": "Cedar Health Plan",
+      "plan_name": "Cedar Choice PPO",
+      "service_date": "2026-04-15",
+      "processed_date": "2026-04-22",
+      "plan_paid": 326.0,
+      "patient_responsibility": 74.0,
+      "service_lines": [
+        {
+          "description": "Office visit",
+          "service_date": "2026-04-15",
+          "charge": 250.0,
+          "allowed": 180.0,
+          "plan_paid": 150.0,
+          "patient_responsibility": 30.0
+        },
+        {
+          "description": "CBC / differential",
+          "service_date": "2026-04-15",
+          "charge": 100.0,
+          "allowed": 70.0,
+          "plan_paid": 56.0,
+          "patient_responsibility": 14.0
+        },
+        {
+          "description": "Metabolic panel",
+          "service_date": "2026-04-15",
+          "charge": 250.0,
+          "allowed": 150.0,
+          "plan_paid": 120.0,
+          "patient_responsibility": 30.0
+        }
+      ],
+      "ocr_used": true,
+      "ocr_quality": 0.914,
+      "extraction_warnings": []
+    }
+  ],
+  "validation_results": {
+    "validation_mode": "multi_document_claim_package",
+    "is_consistent": false,
+    "total_issues": 1,
+    "all_issues": [
+      {
+        "rule_id": "VAL-001",
+        "severity": "medium",
+        "category": "missing_document",
+        "field_or_document": "discharge_summary",
+        "message": "Mandatory document 'discharge_summary' is missing from the claim submission.",
+        "details": {}
+      }
+    ]
+  },
+  "missing_documents_or_information": {
+    "missing_documents": [
+      "discharge_summary"
+    ],
+    "missing_fields": []
+  },
+  "identified_inconsistencies": [],
+  "relevant_insurance_policy_clauses": [
+    {
+      "clause_id": "CLAUSE-010",
+      "section_title": "5. Claim submission and required documents",
+      "page_number": 2,
+      "similarity_score": 0.2591,
+      "text": "FICTIONAL SAMPLE \u2014 NOT VALID FOR REAL INSURANCE USE\nPage 2\n5. Claim submission and required documents\nFor a reimbursement claim, the claimant should submit, as applicable:\n\u2022 Completed and signed claim form.\n\u2022 Health card or policy schedule showing the policy number and insured person.\n\u2022 Final hospital bill with itemised charges and payment receipts.\n\u2022 Discharge summary showing admission date, discharge date, diagnosis and treatment.\n\u2022 Prescriptio",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 2 | General Policy Terms",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-006",
+      "section_title": "3. Waiting periods",
+      "page_number": 1,
+      "similarity_score": 0.1913,
+      "text": "nsured per day; ICU up to 2% of sum insured per day.\n3. Waiting periods\na. Initial waiting period: 30 days from the first policy commencement date; accidents are exempt from this initial waiting\nperiod.\nb. Specified illness waiting period: 24 months for selected conditions and procedures stated in the schedule, unless\ncontinuity or applicable rules waive it.\nc. Pre-existing disease waiting period: 36 months from the first policy commencement date",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
+      "query_used": "claim submission required documents hospitalization waiting period"
+    },
+    {
+      "clause_id": "CLAUSE-003",
+      "section_title": "2. Key benefits",
+      "page_number": 1,
+      "similarity_score": 0.1226,
+      "text": "g defines a fictional set of coverage rules for testing a health-insurance claim verification workflow.\nThe policy is assumed to cover eligible medically necessary inpatient treatment in India, subject to the limits, exclusions,\nwaiting periods and documentation requirements below. If a claim record contains different policy details, treat the\nmismatch as a validation issue rather than assuming this sample policy applies.\n2. Key benefits\nBenefit",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
+      "query_used": "coverage and exclusions for R53.83 - Other fatigue"
+    },
+    {
+      "clause_id": "CLAUSE-009",
+      "section_title": "General Policy Terms",
+      "page_number": 1,
+      "similarity_score": 0.122,
+      "text": "inflicted injury; (6)\ntreatment arising from professional participation in hazardous sports; (7) expenses for which no medical necessity or\nsupporting documentation is established. This list is illustrative and not exhaustive.",
+      "source_reference": "synthetic_health_insurance_policy.pdf | Page 1 | General Policy Terms",
+      "query_used": "treatment procedure coverage 99213 Established patient office visit; 85025 CBC with automated differential; 80053 Comprehensive metabolic panel"
+    }
+  ],
+  "preliminary_claim_assessment": {
+    "status": "FURTHER_REVIEW_REQUIRED",
+    "summary": "Further human review is required before processing this claim. Detected 1 missing mandatory document(s), 0 missing required field(s), and 0 data/rule inconsistenc(ies), with 4 relevant policy clause(s) retrieved for reviewer reference.",
+    "requires_human_review": true,
+    "workflow_trace": [
+      "Node A: process_documents",
+      "Node B: retrieve_policy_clauses",
+      "Node C: validate_claim",
+      "Node D: generate_assessment"
+    ]
+  }
+}

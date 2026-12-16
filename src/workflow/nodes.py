@@ -156,6 +156,12 @@ def generate_assessment_node(state: ClaimVerificationState) -> Dict[str, Any]:
         "claim_and_patient_details": {
             "patient_name": consolidated.get("patient_name"),
             "policy_number": consolidated.get("policy_number"),
+            "member_id": consolidated.get("member_id"),
+            "group_number": consolidated.get("group_number"),
+            "claim_id": consolidated.get("claim_id"),
+            "patient_account": consolidated.get("patient_account"),
+            "insurer_name": consolidated.get("insurer_name"),
+            "plan_name": consolidated.get("plan_name"),
             "hospital_name": consolidated.get("hospital_name"),
             "admission_date": consolidated.get("admission_date"),
             "discharge_date": consolidated.get("discharge_date"),
@@ -165,6 +171,9 @@ def generate_assessment_node(state: ClaimVerificationState) -> Dict[str, Any]:
             "treatment_details": consolidated.get("treatment_details"),
             "total_invoice_amount": consolidated.get("total_invoice_amount"),
             "claim_amount": consolidated.get("claim_amount"),
+            "plan_paid": consolidated.get("plan_paid"),
+            "patient_responsibility": consolidated.get("patient_responsibility"),
+            "balance_due": consolidated.get("balance_due"),
         },
         "extracted_information": compact_docs,
         "validation_results": {
