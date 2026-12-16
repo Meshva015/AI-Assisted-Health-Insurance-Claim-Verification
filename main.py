@@ -9,7 +9,7 @@ from typing import List
 
 warnings.filterwarnings("ignore", message=".*allowed_objects.*")
 
-from src.config import DATASETS_DIR, DEFAULT_TOP_K_CLAUSES
+from src.config import DATASETS_DIR, DEFAULT_TOP_K_CLAUSES, OUTPUTS_DIR
 from src.workflow.graph import ClaimVerificationWorkflow
 
 
@@ -68,8 +68,8 @@ def parse_args(argv: List[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--output",
         type=Path,
-        default=None,
-        help="Optional output JSON file path. Prints to stdout if omitted.",
+        default=OUTPUTS_DIR / "report.json",
+        help="Output JSON file path (defaults to outputs/report.json).",
     )
     parser.add_argument(
         "--top-k",
