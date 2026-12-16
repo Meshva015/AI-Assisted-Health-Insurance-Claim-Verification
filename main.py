@@ -13,24 +13,29 @@ from src.config import DATASETS_DIR, DEFAULT_TOP_K_CLAUSES
 from src.workflow.graph import ClaimVerificationWorkflow
 
 
+SUPPORTED_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
+
+
 def collect_claim_pdfs(claim_dir: Path | None, claim_files: List[Path] | None) -> List[Path]:
-    """Collect claim PDF paths from a directory and/or explicit file arguments."""
-    pdfs: List[Path] = []
+    """Collect claim PDF and image paths from a directory and/or explicit file arguments."""
+    files: List[Path] = []
     if claim_dir is not None:
         if not claim_dir.exists() or not claim_dir.is_dir():
             raise FileNotFoundError(f"Claim directory not found: {claim_dir}")
-        pdfs.extend(sorted(claim_dir.glob("*.pdf")))
+        files.extend(
+            sorted(p for p in claim_dir.iterdir() if p.is_file() and p.suffix.lower() in SUPPORTED_EXTENSIONS)
+        )
     if claim_files:
-        pdfs.extend(claim_files)
+        files.extend(claim_files)
     # Deduplicate while preserving order
     seen = set()
-    unique_pdfs: List[Path] = []
-    for pdf in pdfs:
-        resolved = pdf.resolve()
+    unique_files: List[Path] = []
+    for f in files:
+        resolved = f.resolve()
         if resolved not in seen:
             seen.add(resolved)
-            unique_pdfs.append(pdf)
-    return unique_pdfs
+            unique_files.append(f)
+    return unique_files
 
 
 def parse_args(argv: List[str] | None = None) -> argparse.Namespace:

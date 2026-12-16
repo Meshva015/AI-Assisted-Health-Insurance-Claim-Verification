@@ -25,12 +25,16 @@ class FieldExtractor:
             "hospital bill",
             "total invoice",
             "total charges",
+            "total billed charges",
+            "patient account statement",
             "amount due",
             "billing statement",
         ),
         "discharge_summary": (
             "discharge summary",
             "clinical summary",
+            "discharge instructions",
+            "hospital course",
             "discharge date",
             "treatment given",
         ),
@@ -95,20 +99,22 @@ class FieldExtractor:
 
         raw_patient_name = cls._extract_first(
             [
-                r"(?:Patient\s*Name|Insured\s*Name|Name\s*of\s*Patient)\s*[:\-]\s*([^\n]+)",
+                r"(?:Patient\s*Name|Insured\s*Name|Name\s*of\s*Patient)\s*[:\-]\s*([^\n]+?)(?=\s+(?:Primary\s*Diagnosis|Diagnosis|Date|Policy|Member|Guarantor|Group)|$)",
+                r"Patient:\s*MRN:\s*DOB:\s*\n\s*([A-Z][a-z]+\s+[A-Z][a-z]+)\s+MRN-",
                 r"PATIENT'?S\s*NAME[^\n]*\n\s*([A-Z]+,\s*[A-Z]+)",
                 r"Dear\s+([A-Z][a-z]+\s+[A-Z][a-z]+)\s*,",
                 r"ALDER\s+CREEK\s+MEDICAL\s+GROUP\s+([A-Z]{2,}\s+[A-Z]{2,})\s+MI-",
                 r"Claim:\s*CLM-[0-9\-]+\s*\n\s*([A-Z][A-Z\s]+?)\s+Date\s+processed",
             ],
             cleaned_text,
-            flags=re.IGNORECASE,
+            flags=re.IGNORECASE | re.MULTILINE,
         )
         patient_name = cls._normalize_name(raw_patient_name)
 
         policy_number = cls._extract_first(
             [
-                r"(?:Policy\s*(?:Number|No\.?|ID)|Insurance\s*Policy\s*No\.?|Member\s*ID)\s*[:\-]\s*([A-Z0-9\-/]+)",
+                r"(?:Policy\s*(?:Number|No\.?|ID)|Insurance\s*Policy\s*No\.?|Member\s*ID|Guarantor\s*No|Group\s*No)\s*[:\-]\s*([A-Z0-9\-/]+)",
+                r"\b(MRN-\d+)\b",
                 r"\bMember\s+([A-Z]{2,}[0-9]{4,})\b",
                 r"INSURED'?S\s*I\.?D\.?\s*NUMBER[^\n]*\n[^\n]*\b([A-Z]{2,}[0-9]{4,})\b",
             ],
@@ -120,19 +126,23 @@ class FieldExtractor:
                 r"(?:Hospital\s*Name|Facility\s*Name|Provider\s*Name|Medical\s*Center)\s*[:\-]\s*([^\n]+)",
                 r"\b(ALDER\s+CREEK\s+MEDICAL\s+GROUP)\b",
                 r"\b(CEDAR\s+HEALTH\s+PLAN)\b",
+                r"^([A-Za-z][A-Za-z\s\(\)]+(?:Health\s*City|Hospital|Clinic|Medical\s*Center|Medical\s*College(?:\s*\([A-Z]+\))?))$",
             ],
             cleaned_text,
+            flags=re.IGNORECASE | re.MULTILINE,
         )
 
         raw_admission = cls._extract_first(
             [
-                r"(?:Admission\s*Date|Date\s*of\s*Admission|Admitted\s*On|Service\s*Date|Date\s*of\s*Service)\s*[:\-]\s*([0-9/\-]+)",
+                r"(?:Admission\s*Date|Date\s*of\s*Admission|Admitted\s*On|Service\s*Date|Date\s*of\s*Service|Statement\s*Date)\s*[:\-]\s*([0-9/\-]+)",
+                r"Electronically\s+Signed\s+By:[^\n]*\n[^\n]*?\b(\d{2}/\d{2}/\d{4})\b",
             ],
             cleaned_text,
         )
         raw_discharge = cls._extract_first(
             [
-                r"(?:Discharge\s*Date|Date\s*of\s*Discharge|Discharged\s*On|Date\s*Processed|Service\s*Date|Date\s*of\s*Service)\s*[:\-]\s*([0-9/\-]+)",
+                r"(?:Discharge\s*Date|Date\s*of\s*Discharge|Discharged\s*On|Date\s*Processed|Service\s*Date|Date\s*of\s*Service|Statement\s*Date)\s*[:\-]\s*([0-9/\-]+)",
+                r"Electronically\s+Signed\s+By:[^\n]*\n[^\n]*?\b(\d{2}/\d{2}/\d{4})\b",
             ],
             cleaned_text,
         )
@@ -152,6 +162,7 @@ class FieldExtractor:
         diagnosis = cls._extract_first(
             [
                 r"(?:Primary\s*Diagnosis|Final\s*Diagnosis|Diagnosis)\s*[:\-]\s*([^\n]+)",
+                r"ADMISSION\s+DIAGNOSIS\s*\n\s*([^\n]+)",
                 r"\b(99213\s+Established\s+patient\s+office\s+visit)\b",
                 r"\b([A-Z]\d{2}\.\d{1,2})\b",
             ],
@@ -161,6 +172,7 @@ class FieldExtractor:
         treatment_details = cls._extract_first(
             [
                 r"(?:Treatment\s*(?:Details|Given|Summary)|Procedure\s*Performed|Procedures)\s*[:\-]\s*([^\n]+)",
+                r"HOSPITAL\s+COURSE\s*\n\s*([^\n]+)",
                 r"(99213\s+Established\s+patient\s+office\s+visit)",
             ],
             cleaned_text,
@@ -168,7 +180,7 @@ class FieldExtractor:
 
         raw_invoice_amt = cls._extract_first(
             [
-                r"(?:Total\s*Invoice\s*Amount|Total\s*Bill\s*Amount|Total\s*Charges|Invoice\s*Total)\s*[:\-\$]*\s*\$?([\d,]+\.\d{2})",
+                r"(?:Total\s*Invoice\s*Amount|Total\s*Bill\s*Amount|Total\s*Billed\s*Charges|Total\s*Charges|Invoice\s*Total)\s*[:\-\$]*\s*\$?([\d,]+\.\d{2})",
                 r"TOTAL\s+CHARGES\s+\$?([\d,]+\.\d{2})",
             ],
             cleaned_text,
